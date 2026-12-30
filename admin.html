@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ARSHOOTER LIVE · Admin</title>
+<meta name="theme-color" content="#070a11" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-page">
+
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> ARSHOOTER <b>LIVE</b> <span class="tag">ADMIN</span></div>
+    <div class="topbar-right">
+      <span class="pill" id="authPill">Not signed in</span>
+      <button id="signOutBtn" class="btn btn-ghost hidden">Sign out</button>
+    </div>
+  </header>
+
+  <!-- ---------- LOGIN ---------- -->
+  <section id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <h1>Admin sign in</h1>
+      <p class="muted small">Only the admin account can start a live stream.</p>
+      <input id="emailInput" class="input" type="email" placeholder="Admin email" autocomplete="username" />
+      <input id="passInput" class="input" type="password" placeholder="Password" autocomplete="current-password" />
+      <button id="loginBtn" class="btn btn-primary btn-lg">Sign in</button>
+      <p id="loginError" class="error"></p>
+    </div>
+  </section>
+
+  <!-- ---------- DASHBOARD ---------- -->
+  <main id="dashboard" class="dash hidden">
+    <div class="dash-grid">
+
+      <section class="panel">
+        <h2>Broadcast</h2>
+        <p class="muted small">Camera + voice, or share your screen — switch any time while live.</p>
+
+        <label class="label" for="titleInput">Stream title</label>
+        <input id="titleInput" class="input" type="text" maxlength="80" placeholder="Sunday night live" />
+
+        <label class="label" for="qualitySel">Quality</label>
+        <select id="qualitySel" class="input">
+          <option value="1080p">VIP 1080p · 6 Mbps</option>
+          <option value="720p">HD 720p · 3.5 Mbps</option>
+          <option value="480p">SD 480p · 1.5 Mbps</option>
+        </select>
+
+        <div class="btn-row">
+          <button id="startBtn" class="btn btn-primary">Go Live</button>
+          <button id="stopBtn" class="btn btn-danger hidden">End Live</button>
+        </div>
+        <div class="btn-row">
+          <button id="screenBtn" class="btn btn-ghost">Share Screen</button>
+          <button id="camBtn" class="btn btn-ghost">Back to Camera</button>
+        </div>
+
+        <div class="preview-wrap" id="previewWrap">
+          <video id="preview" muted autoplay playsinline></video>
+          <div class="preview-off">Preview — not live</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Viewers <span id="viewerCount" class="count">0</span></h2>
+        <p class="muted small">Everyone joins muted. Tap “Allow mic” to let a viewer speak.</p>
+        <div id="viewerList" class="viewer-list">
+          <div class="empty">No viewers yet.</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="footer">ARSHOOTER LIVE · <span id="stamp">v1.0</span></div>
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="admin.js?v=1"></script>
+</body>
+</html>

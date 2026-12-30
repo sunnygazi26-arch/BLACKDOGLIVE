@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ARSHOOTER LIVE</title>
+<meta name="theme-color" content="#070a11" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="viewer-page">
+
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> ARSHOOTER <b>LIVE</b></div>
+    <div class="topbar-right">
+      <span class="pill" id="statusPill">Connecting…</span>
+      <span class="pill" id="viewerPill">0 watching</span>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="stage">
+      <video id="remoteVideo" autoplay playsinline></video>
+
+      <div class="live-badge" id="liveBadge">LIVE</div>
+      <div class="title-bar" id="titleBar"></div>
+      <div class="mic-badge" id="micBadge">🎙 You are on the mic</div>
+
+      <div class="overlay" id="overlay">
+        <div class="overlay-card">
+          <div class="overlay-dot offline" id="overlayDot"></div>
+          <h2 id="overlayTitle">Loading…</h2>
+          <p id="overlayText">Connecting to the live server…</p>
+          <input id="nameInput" class="input hidden" type="text" maxlength="24" placeholder="Your name (optional)" />
+          <button id="joinBtn" class="btn btn-primary btn-lg hidden">Join Live</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer">ARSHOOTER LIVE · <span id="stamp">v1.0</span></div>
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="viewer.js?v=1"></script>
+</body>
+</html>
