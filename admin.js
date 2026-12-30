@@ -3,7 +3,7 @@ import {
   getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  getDatabase, ref, set, update, remove, onValue
+  getDatabase, ref, set, get, update, remove, onValue
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { firebaseConfig, ICE_SERVERS, QUALITY, BUILD_STAMP } from "./config.js";
 
@@ -249,6 +249,9 @@ function watchViewers() {
   });
   onValue(R("mute"), (snap) => {
     mutesCache = snap.val() || {};
+    for (const vid of Object.keys(mutesCache)) {
+      if (mutesCache[vid] !== false) closeVoice(vid);
+    }
     renderViewers();
   });
 }
@@ -308,6 +311,9 @@ function closePeer(vid) {
 /* ---------------- viewer voice (viewer -> host) ---------------- */
 async function handleVoiceOffer(vid, offer) {
   if (!offer || !offer.sdp) { closeVoice(vid); return; }
+  // Only let a viewer talk when the admin has explicitly unmuted them.
+  const muteSnap = await get(R(`mute/${vid}`));
+  if (muteSnap.val() !== false) { closeVoice(vid); return; }
   const cur = voicePcs.get(vid);
   if (cur && cur.sdp === offer.sdp) return;
   if (cur) closeVoice(vid);
